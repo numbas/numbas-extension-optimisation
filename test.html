@@ -63,16 +63,26 @@
                 var costs = matrix([[3,6,3,2],[6,7,4,6],[2,4,6,4]]);
                 var res = optimisation.stepping_stone(initial_assignment,costs);
                 console.log(res);
-                $('body').append(optimisation.stepping_stone_display(res.frames));
+                log(optimisation.stepping_stone_display(res.frames));
                 var allocations = optimisation.allocations(res.result);
                 console.log(optimisation.assignment_is_optimal(res.result,allocations,costs));
 
+                var nw = optimisation.nw_corner([359,476,435],[481,436,150]);
+                var display = optimisation.nw_corner_display(nw.frames);
+                var tables = display.querySelectorAll('table');
+                nw.frames.forEach(function(frame, i) {
+                    var cells = tables[i].querySelectorAll('tfoot td');
+                    frame.demands.forEach(function(demand, j) {
+                        if(cells[j].textContent !== String(demand)) {
+                            throw new Error('Incorrect demand at step '+i+', column '+j);
+                        }
+                    });
+                });
+                log('<h1 id="nwcorner">NW corner</h1>');
+                log(display);
+
                 return;
 
-
-				var result = optimisation.nw_corner([359,476,435],[481,436,150]);
-				log('<h1 id="nwcorner">NW corner</h1>');
-				log(optimisation.nw_corner_display(result.frames));
 				var result = optimisation.minimum_cost([610,341,281],[325,449,458],matrix([[1,1,1],[1,1,1],[1,1,1]]));
 				log('<h1 id="mincost">Minimum cost</h1>');
 				log(optimisation.minimum_cost_display(result.frames));

@@ -90,7 +90,7 @@ optimisation.nw_corner_display = function(frames) {
         }
         var tr = element('tr', {}, '<th>Demand</th>');
         for(var i=0;i<frame.demands.length;i++) {
-            tr.append(element('td', frame.demands[i]));
+            tr.append(element('td', {}, frame.demands[i]));
         }
         tr.append(element('td'));
         table.querySelector('tfoot').append(tr);
